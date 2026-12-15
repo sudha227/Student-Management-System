@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple student management dashboard to add, search, update and manage student records." />
+  <title>StudentHub | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="StudentHub home"><span class="brand-mark">S</span><span>Student<span class="brand-light">Hub</span></span></a>
+      <p class="nav-label">MENU</p>
+      <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+      <a class="nav-link" href="#students"><span class="nav-icon">♙</span> Students</a>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Keep records organized</strong><p>Manage your student details from one simple place.</p></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Admin</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar"><div><p class="eyebrow">OVERVIEW</p><h1>Student Dashboard</h1></div><div class="topbar-right"><span class="today" id="todayDate"></span><div class="top-avatar">A</div></div></header>
+
+      <section class="welcome-row" id="dashboard"><div><h2>Welcome back, Admin <span>✋</span></h2><p>Here's what's happening with your student records.</p></div><button class="primary-btn" id="addStudentTop"><span>＋</span> Add student</button></section>
+
+      <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalStudents">0</strong><small>Students in your records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Average marks</span><span class="stat-icon purple">％</span></div><strong id="averageMarks">0<span class="unit">%</span></strong><small>Across all students</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon green">▤</span></div><strong id="totalCourses">0</strong><small>Different courses</small></article>
+      </section>
+
+      <section class="panel" id="students">
+        <div class="panel-heading"><div><h2>Student records</h2><p>Manage and keep track of all students.</p></div><button class="outline-btn" id="exportBtn">↓ <span>Export CSV</span></button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name, ID or course..." /></label><span class="record-count" id="recordCount">0 records</span></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>MARKS</th><th>GRADE</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="studentTableBody"></tbody></table>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">♙</div><h3>No students found</h3><p>Add your first student to get started.</p><button class="primary-btn" id="emptyAddBtn">＋ Add student</button></div>
+        </div>
+        <div class="table-footer"><span id="footerText">Showing 0 students</span><span class="storage-note"><span class="online-dot"></span> Saved in this browser</span></div>
+      </section>
+      <footer>© <span id="year"></span> StudentHub. Student Management System.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">STUDENT DETAILS</p><h2 id="modalTitle">Add new student</h2><p>Enter the details below to save a student record.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="studentForm">
+        <input type="hidden" id="editOriginalId" />
+        <div class="form-grid">
+          <label>Student ID<input id="studentId" type="number" min="1" placeholder="e.g. 101" required /></label>
+          <label>Full name<input id="studentName" type="text" maxlength="60" placeholder="Enter student name" required /></label>
+          <label class="full-field">Course<input id="studentCourse" type="text" maxlength="60" placeholder="e.g. Computer Science" required /></label>
+          <label class="full-field">Marks (0–100)<input id="studentMarks" type="number" min="0" max="100" step="0.01" placeholder="e.g. 85" required /></label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="cancel-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveStudentBtn">Save student</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
